@@ -11,6 +11,7 @@ CONTENTS_DIR="$APP_BUNDLE/Contents"
 MACOS_DIR="$CONTENTS_DIR/MacOS"
 RESOURCES_DIR="$CONTENTS_DIR/Resources"
 ICONSET_DIR="$DIST_DIR/AppIcon.iconset"
+DOC_ICONSET_DIR="$DIST_DIR/DocIcon.iconset"
 DMG_STAGING="$DIST_DIR/dmg-staging"
 DMG_PATH="$DIST_DIR/${APP_NAME}-${VERSION}-${ARCH}.dmg"
 ZIP_PATH="$DIST_DIR/${APP_NAME}-${VERSION}-${ARCH}.zip"
@@ -27,7 +28,7 @@ if [[ ! -f "$BIN_PATH" ]]; then
 fi
 
 echo "==> Assembling ${APP_NAME}.app bundle..."
-rm -rf "$APP_BUNDLE" "$ICONSET_DIR" "$DMG_STAGING" "$DMG_PATH" "$ZIP_PATH"
+rm -rf "$APP_BUNDLE" "$ICONSET_DIR" "$DOC_ICONSET_DIR" "$DMG_STAGING" "$DMG_PATH" "$ZIP_PATH"
 mkdir -p "$MACOS_DIR" "$RESOURCES_DIR"
 
 cp "$BIN_PATH" "$MACOS_DIR/PureMD"
@@ -40,6 +41,13 @@ swift "$ROOT_DIR/scripts/make_icns.swift" \
     "$ROOT_DIR/assets/app-icon.png"
 iconutil -c icns "$ICONSET_DIR" -o "$RESOURCES_DIR/AppIcon.icns"
 rm -rf "$ICONSET_DIR"
+
+echo "==> Generating full-size Markdown DocIcon.icns..."
+swift "$ROOT_DIR/scripts/make_doc_icon.swift" \
+    "$DOC_ICONSET_DIR" \
+    "$ROOT_DIR/assets/doc-icon.png"
+iconutil -c icns "$DOC_ICONSET_DIR" -o "$RESOURCES_DIR/DocIcon.icns"
+rm -rf "$DOC_ICONSET_DIR"
 
 echo "==> Writing Info.plist..."
 cat > "$CONTENTS_DIR/Info.plist" << EOF
@@ -81,7 +89,7 @@ cat > "$CONTENTS_DIR/Info.plist" << EOF
             <key>CFBundleTypeName</key>
             <string>Markdown Document</string>
             <key>CFBundleTypeIconFile</key>
-            <string>AppIcon.icns</string>
+            <string>DocIcon.icns</string>
             <key>CFBundleTypeRole</key>
             <string>Viewer</string>
             <key>LSHandlerRank</key>
@@ -112,7 +120,7 @@ cat > "$CONTENTS_DIR/Info.plist" << EOF
             <key>UTTypeDescription</key>
             <string>Markdown Document</string>
             <key>UTTypeIconFile</key>
-            <string>AppIcon.icns</string>
+            <string>DocIcon.icns</string>
             <key>UTTypeConformsTo</key>
             <array>
                 <string>public.plain-text</string>

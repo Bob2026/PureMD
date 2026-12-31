@@ -111,8 +111,11 @@ if resolved.standardizedFileURL != appURL {
 }
 SWIFT
 
-echo "==> Refreshing Finder icon cache..."
+echo "==> Refreshing Finder, QuickLook, and IconServices icon caches..."
 touch "$DEST_APP"
-killall Finder 2>/dev/null || true
+qlmanage -r >/dev/null 2>&1 || true
+qlmanage -r cache >/dev/null 2>&1 || true
+rm -rf "$(getconf DARWIN_USER_CACHE_DIR)com.apple.iconservices" 2>/dev/null || true
+killall -u "$USER" iconservicesagent com.apple.quicklook.ThumbnailsAgent QuickLookUIService Finder 2>/dev/null || true
 
 echo "==> Installation and default handler setup complete!"
