@@ -36,7 +36,6 @@ chmod +x "$MACOS_DIR/PureMD"
 
 echo "==> Generating macOS squircle AppIcon.icns..."
 swift "$ROOT_DIR/scripts/make_icns.swift" \
-    "$ROOT_DIR/assets/icon-source.jpg" \
     "$ICONSET_DIR" \
     "$ROOT_DIR/assets/app-icon.png"
 iconutil -c icns "$ICONSET_DIR" -o "$RESOURCES_DIR/AppIcon.icns"
