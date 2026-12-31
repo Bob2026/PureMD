@@ -80,6 +80,8 @@ cat > "$CONTENTS_DIR/Info.plist" << EOF
         <dict>
             <key>CFBundleTypeName</key>
             <string>Markdown Document</string>
+            <key>CFBundleTypeIconFile</key>
+            <string>AppIcon.icns</string>
             <key>CFBundleTypeRole</key>
             <string>Viewer</string>
             <key>LSHandlerRank</key>
@@ -109,6 +111,8 @@ cat > "$CONTENTS_DIR/Info.plist" << EOF
             <string>net.daringfireball.markdown</string>
             <key>UTTypeDescription</key>
             <string>Markdown Document</string>
+            <key>UTTypeIconFile</key>
+            <string>AppIcon.icns</string>
             <key>UTTypeConformsTo</key>
             <array>
                 <string>public.plain-text</string>

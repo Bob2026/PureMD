@@ -111,4 +111,8 @@ if resolved.standardizedFileURL != appURL {
 }
 SWIFT
 
+echo "==> Refreshing Finder icon cache..."
+touch "$DEST_APP"
+killall Finder 2>/dev/null || true
+
 echo "==> Installation and default handler setup complete!"
